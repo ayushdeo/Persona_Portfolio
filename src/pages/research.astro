@@ -11,14 +11,14 @@ import {
 } from "../data/profile";
 
 const springer = publications.filter((p) => p.venue.includes("Springer")).length;
-const indexed = publications.filter((p) => p.authors);
-const firstAuthor = indexed.filter((p) => p.authors!.startsWith("A. Deo")).length;
+const published = publications.filter((p) => p.status !== "UNDER REVIEW");
+const firstAuthor = published.filter((p) => p.authors?.startsWith("A. Deo")).length;
 const years = publications.map((p) => +p.year);
 
 const dossier = [
-    { label: "PEER-REVIEWED WORKS", value: String(publications.length) },
+    { label: "PEER-REVIEWED WORKS", value: String(published.length) },
     { label: "SPRINGER PUBLICATIONS", value: String(springer) },
-    { label: "FIRST AUTHOR (SCHOLAR-INDEXED)", value: `${firstAuthor}/${indexed.length}` },
+    { label: "FIRST AUTHOR", value: `${firstAuthor}/${published.length}` },
     { label: "ACTIVE SINCE", value: String(Math.min(...years)) },
 ];
 
@@ -54,8 +54,8 @@ const authorParts = (a: string) => a.split(/(A\. Deo)/);
                         class="font-ui text-lg text-gray-200 leading-relaxed max-w-xl mt-6 border-l-4 border-persona-yellow pl-5"
                     >
                         Peer-reviewed work across NLP, computer vision and
-                        applied analytics, first author on every
-                        Scholar-indexed paper. Next up: <strong
+                        applied analytics, first author on {firstAuthor} of
+                        {published.length} published papers. Next up: <strong
                             class="text-white">{objective.toLowerCase()}</strong
                         >.
                     </p>

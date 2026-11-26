@@ -2,6 +2,9 @@
 import PersonaButton from "./PersonaButton";
 import { links, objective, activeMissions, nav } from "../../data/profile";
 
+// The landing card must fit a 768px-tall laptop screen; the rest live on Research Prowess
+const CARD_MISSIONS = 2;
+
 // Ransom-note lettering: each glyph gets its own clipping, like the P5 cards
 const word = "CALLING CARD";
 const styles = [
@@ -23,7 +26,7 @@ const words = word.split(" ").map((w) =>
 );
 
 const facts = [
-    { value: "6", label: "PUBLICATIONS" },
+    { value: "5", label: "PUBLICATIONS" },
     { value: "M.S. CS", label: "USC · 2027" },
     { value: "150", label: "RESEARCHERS SERVED" },
 ];
@@ -68,7 +71,7 @@ const facts = [
             I'm <strong class="text-white">Ayush Deo</strong>, a computer science
             master's student at USC. I do applied AI research and I ship
             production systems: <strong class="text-white"
-                >six peer-reviewed publications</strong
+                >five peer-reviewed publications</strong
             > in NLP and computer vision, and a multi-agent RAG pipeline that took
             two global banks' reporting from <strong class="text-white"
                 >two weeks to under ten minutes</strong
@@ -94,20 +97,27 @@ const facts = [
                     <span
                         class="w-2 h-2 rounded-full bg-persona-yellow animate-pulse"
                     ></span>
-                    ACTIVE MISSIONS · IN PROGRESS
+                    IN PROGRESS
                 </p>
                 <ul class="mt-1 space-y-1">
                     {
-                        activeMissions.map((m) => (
+                        activeMissions.slice(0, CARD_MISSIONS).map((m) => (
                             <li class="font-display text-xl leading-tight text-white">
                                 {m.title}
-                                <span class="block font-ui text-sm text-gray-400 normal-case">
-                                    {m.detail}
-                                </span>
                             </li>
                         ))
                     }
                 </ul>
+                {
+                    activeMissions.length > CARD_MISSIONS && (
+                        <a
+                            href={nav[3].href}
+                            class="inline-block mt-1 font-ui text-xs font-bold text-persona-yellow hover:text-white"
+                        >
+                            + {activeMissions.length - CARD_MISSIONS} more in Research Prowess →
+                        </a>
+                    )
+                }
             </div>
         </div>
 

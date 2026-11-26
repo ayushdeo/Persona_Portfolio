@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL;
 export const links = {
     email: "mailto:theayushdeo@gmail.com",
     resume: `${base}/resume.pdf`,
-    scholar: "https://scholar.google.com/citations?user=PTnp3CgAAAAJ&hl=en",
+    scholar: "https://scholar.google.com/citations?user=mU8Ec5AAAAAJ&hl=en",
     github: "https://github.com/ayushdeo",
     linkedin: "https://www.linkedin.com/in/ayushdeo",
 };
@@ -24,8 +24,10 @@ export const nav = [
 export const objective = "Applied research in language systems";
 
 export const activeMissions = [
-    { title: "Compression Systems", detail: "Optimization work", status: "IN PROGRESS" },
-    { title: "Spatial Transcriptomics", detail: "Ongoing research", status: "IN PROGRESS" },
+    { title: "Dark Patterns in LLMs", detail: "IRB-approved user study of LLM shopping assistants · PI", status: "IN PROGRESS" },
+    { title: "Compression Systems", detail: "RECAP · hard-budget rare-event recorder for molecular dynamics", status: "IN PROGRESS" },
+    { title: "Spatial Transcriptomics", detail: "STARE · feedback-driven region selection", status: "IN PROGRESS" },
+    { title: "GEARS XR", detail: "LLM-assisted event review for MD education", status: "IN PROGRESS" },
 ];
 
 export const researchInterests = [
@@ -66,22 +68,24 @@ export const publications: Publication[] = [
         tag: "DEEPFAKE DETECTION",
         summary:
             "A unified deep-learning deepfake detector framed around business risk. Presented at the International Conference of Global Economic Revolution 2024.",
+        link: "https://doi.org/10.1007/978-3-032-27683-4_112",
     },
     {
         title: "Unveiling Biases via Proactive Detection and Analysis of Racism in GPT-4o-mini",
         authors: "A. Deo, A. Rao",
-        venue: "Springer conference proceedings",
-        year: "2025",
+        venue: "International Conference on Computational Technologies for Research in Data Analytics (Springer)",
+        year: "2026",
         status: "PUBLISHED",
         tag: "LLM BIAS",
         summary:
             "Evaluation pipelines probing racial bias in GPT-4o-mini across domains, using structured prompts, statistical analysis and NLP metrics, cross-checked against a survey of training data.",
+        link: "https://doi.org/10.1007/978-3-032-27669-8_14",
     },
     {
         title: "Implementation of a Deep Learning-Based ICT Model to Solve the Problem of Enroute Confirmation of Waitlisted Tickets in Indian Railways",
         authors: "A. Deo, D. Raythatha, I. Butaney, K. Syed, P. Aggarwal, M. Parihar",
         venue: "International Conference on Data Analytics & Management (Springer), pp. 325–336",
-        year: "2024",
+        year: "2025",
         status: "PUBLISHED",
         tag: "OPTIMIZATION",
         summary:
@@ -101,8 +105,9 @@ export const publications: Publication[] = [
     },
     {
         title: "Examining McDonald's Operational Strategies: An Integrated Application of Regression and Social Media Sentiment Analysis",
-        venue: "PAN IIM 2023",
-        year: "2023",
+        authors: "I. Butaney, A. Deo, P. Aggarwal, A. K. Sinha",
+        venue: "9th PAN IIM World Management Conference, vol. 13(8), pp. 81–91",
+        year: "2024",
         status: "PRESENTED",
         tag: "SENTIMENT ANALYTICS",
         summary:
@@ -114,7 +119,7 @@ export const publications: Publication[] = [
 
 export const experience = [
     {
-        role: "Research Assistant — Software Development",
+        role: "Software Developer — Research Assistant",
         company: "USC Dornsife",
         duration: "APR 2026 — PRESENT",
         place: "Los Angeles",
@@ -122,7 +127,7 @@ export const experience = [
         points: [
             "Fixed a timing-drift bug across 864 production tasks by moving timestamps from browser frame numbers to a millisecond schema (React/TypeScript + Django).",
             "Ran a zero-data-loss PostgreSQL migration: additive schema change plus an atomic backfill with a dry-run mode.",
-            "Operate a 10-container Docker platform serving 150 researchers across 800+ annotation tasks.",
+            "Own a 17-service production platform serving 150 researchers across 800+ annotation tasks.",
         ],
         skills: ["DJANGO", "REACT", "POSTGRESQL", "DOCKER", "AZURE"],
     },
@@ -142,7 +147,7 @@ export const experience = [
     {
         role: "Co-Founder",
         company: "BelleVidCo",
-        duration: "JUN 2023 — JUN 2025",
+        duration: "JUN 2023 — MAY 2025",
         place: "Mumbai",
         arcana: "THE EMPEROR",
         points: [
