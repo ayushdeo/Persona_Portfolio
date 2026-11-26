@@ -403,7 +403,7 @@ const words = name.split(" ").map((w, wi) =>
             if (finished) return;
             finished = true;
             timers.forEach(clearTimeout);
-            try { localStorage.setItem(KEY, "1"); } catch {}
+            try { sessionStorage.setItem(KEY, "1"); } catch {}
             html.removeAttribute("data-intro");
             root.remove();
             document.removeEventListener("keydown", onKey);

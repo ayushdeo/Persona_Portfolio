@@ -19,12 +19,12 @@ const { title, mode = "red", intro = false } = Astro.props;
 			intro && (
 				<script is:inline>
 					// Decide before first paint whether the intro plays:
-					// first visit only, never with reduced motion, ?intro forces a replay.
+					// once per visit (browser session), never with reduced motion, ?intro forces a replay.
 					(function () {
 						try {
 							var force = new URLSearchParams(location.search).has("intro");
 							var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-							if (force || (!calm && !localStorage.getItem("p5-intro-seen"))) {
+							if (force || (!calm && !sessionStorage.getItem("p5-intro-seen"))) {
 								document.documentElement.setAttribute("data-intro", "");
 							}
 						} catch (e) {}
