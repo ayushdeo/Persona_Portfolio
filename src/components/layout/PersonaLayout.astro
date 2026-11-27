@@ -3,14 +3,89 @@ import "../../styles/globals.css";
 import SideNav from "./SideNav.astro";
 import TopBar from "./TopBar.astro";
 import Intro from "../ui/Intro.astro";
+import { links, researchInterests } from "../../data/profile";
 
 interface Props {
 	title: string;
+	/** Search-result title; defaults to "<title> | Ayush Deo" */
+	seoTitle?: string;
+	/** Search-result snippet, unique per page */
+	description?: string;
 	mode?: "red" | "blue" | "yellow" | "purple";
 	intro?: boolean;
+	/** Extra JSON-LD nodes for this page (merged into the @graph) */
+	schema?: Record<string, unknown>[];
 }
 
-const { title, mode = "red", intro = false } = Astro.props;
+const DEFAULT_DESCRIPTION =
+	"Ayush Deo is a computer science master's student at USC (Los Angeles) doing applied research in NLP and language systems, with five peer-reviewed papers and production engineering experience.";
+
+const {
+	title,
+	seoTitle,
+	description = DEFAULT_DESCRIPTION,
+	mode = "red",
+	intro = false,
+	schema = [],
+} = Astro.props;
+
+const pageTitle = seoTitle ?? `${title} | Ayush Deo`;
+// GitHub Pages serves every page at a trailing-slash URL; canonicals must match it exactly
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site).href;
+const home = new URL(`${import.meta.env.BASE_URL}/`, Astro.site).href;
+const ogImage = new URL(`${import.meta.env.BASE_URL}/og.png`, Astro.site).href;
+
+// One Person entity, referenced by every page, so search engines can tie
+// the site, GitHub, LinkedIn and Scholar together as the same Ayush Deo.
+const person = {
+	"@type": "Person",
+	"@id": `${home}#person`,
+	name: "Ayush Deo",
+	alternateName: ["Ayush Abhijeet Deo", "A. Deo"],
+	givenName: "Ayush",
+	familyName: "Deo",
+	url: home,
+	image: ogImage,
+	jobTitle: "Software Developer and Research Assistant",
+	description: DEFAULT_DESCRIPTION,
+	affiliation: {
+		"@type": "CollegeOrUniversity",
+		name: "University of Southern California",
+		sameAs: "https://www.usc.edu",
+	},
+	alumniOf: { "@type": "CollegeOrUniversity", name: "NMIMS University" },
+	homeLocation: { "@type": "Place", name: "Los Angeles, California" },
+	knowsAbout: [
+		"Natural Language Processing",
+		"Large Language Models",
+		...researchInterests,
+	],
+	sameAs: [links.github, links.linkedin, links.scholar],
+};
+const graph = {
+	"@context": "https://schema.org",
+	"@graph": [
+		person,
+		{
+			"@type": "WebSite",
+			"@id": `${home}#website`,
+			url: home,
+			name: "Ayush Deo",
+			author: { "@id": `${home}#person` },
+		},
+		{
+			"@type": canonical === home ? "ProfilePage" : "WebPage",
+			"@id": canonical,
+			url: canonical,
+			name: pageTitle,
+			description,
+			isPartOf: { "@id": `${home}#website` },
+			...(canonical === home ? { mainEntity: { "@id": `${home}#person` } } : { about: { "@id": `${home}#person` } }),
+		},
+		...schema,
+	],
+};
 ---
 
 <html lang="en" class="overflow-hidden">
@@ -24,7 +99,9 @@ const { title, mode = "red", intro = false } = Astro.props;
 						try {
 							var force = new URLSearchParams(location.search).has("intro");
 							var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-							if (force || (!calm && !sessionStorage.getItem("p5-intro-seen"))) {
+							// Crawlers and link-preview bots skip the splash and get the page itself
+							var bot = /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent);
+							if (force || (!calm && !bot && !sessionStorage.getItem("p5-intro-seen"))) {
 								document.documentElement.setAttribute("data-intro", "");
 							}
 						} catch (e) {}
@@ -54,11 +131,29 @@ const { title, mode = "red", intro = false } = Astro.props;
 		/>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title} | Ayush Deo</title>
-		<meta
-			name="description"
-			content="Ayush Deo: CS master's student at USC working on applied research in language systems, with five peer-reviewed papers in NLP and computer vision and production engineering experience."
-		/>
+		<title>{pageTitle}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="Ayush Deo" />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" href={`${import.meta.env.BASE_URL}/sitemap.xml`} />
+		<!-- Link previews (LinkedIn, Slack, X, iMessage) -->
+		<meta property="og:type" content="profile" />
+		<meta property="profile:first_name" content="Ayush" />
+		<meta property="profile:last_name" content="Deo" />
+		<meta property="og:site_name" content="Ayush Deo" />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Ayush Deo: applied AI research, M.S. Computer Science at USC" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<script type="application/ld+json" set:html={JSON.stringify(graph)} />
 		<!-- Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

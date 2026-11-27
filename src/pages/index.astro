@@ -7,7 +7,12 @@ import MissionVisuals from "../components/ui/MissionVisuals";
 import CallingCard from "../components/ui/CallingCard.astro";
 ---
 
-<PersonaLayout title="MISSION START" intro>
+<PersonaLayout
+    title="MISSION START"
+    seoTitle="Ayush Deo | NLP & Language Systems Research at USC"
+    description="Ayush Deo: M.S. Computer Science student at USC doing applied research in NLP and language systems. Five peer-reviewed papers, production RAG and ML systems."
+    intro
+>
     <ChaosBackground />
 
     <PageTransition client:load>
@@ -24,9 +29,10 @@ import CallingCard from "../components/ui/CallingCard.astro";
                     class="transform -rotate-6 origin-center md:origin-left scale-90 md:scale-100"
                 >
                     <MaskReveal client:load delay={0.2} className="p-6 -m-6">
-                        <h1
+                        <p
                             class="text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] 2xl:text-[10rem] font-display leading-[0.8] tracking-tighter italic text-white drop-shadow-[8px_8px_0px_#000]"
                             style="-webkit-text-stroke: 3px black;"
+                            aria-hidden="true"
                         >
                             <span class="relative inline-block px-4">
                                 <span
@@ -34,7 +40,7 @@ import CallingCard from "../components/ui/CallingCard.astro";
                                 ></span>
                                 TAKE
                             </span>
-                        </h1>
+                        </p>
                     </MaskReveal>
 
                     <div class="ml-8 md:ml-24 -mt-6 md:-mt-10">
@@ -76,11 +82,11 @@ import CallingCard from "../components/ui/CallingCard.astro";
                         class="inline-block bg-white border-4 border-black shadow-[6px_6px_0px_#e60012] -skew-x-12 px-5 py-2"
                     >
                         <div class="skew-x-12">
-                            <p
+                            <h1
                                 class="font-display text-3xl md:text-4xl text-black leading-none"
                             >
                                 AYUSH DEO
-                            </p>
+                            </h1>
                             <p
                                 class="font-ui font-black text-[11px] md:text-xs tracking-[0.2em] text-gray-700 mt-1"
                             >
